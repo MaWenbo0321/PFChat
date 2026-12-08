@@ -1553,9 +1553,9 @@ func getLanguageNameByCountry(country string) string {
 		return "Hindi-English multilingual repertoire"
 	case "MN":
 		return "Mongolian"
-	case "US", "GB", "CA", "AU":
+	case "US", "GB", "CA", "AU", "NZ", "OTHER":
 		return "English"
 	default:
-		return "English"
+		return "Not specified"
 	}
 }

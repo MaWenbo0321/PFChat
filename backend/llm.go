@@ -910,33 +910,6 @@ func extractJSON(text string) string {
 	return text[start : end+1]
 }
 
-func getCountryName(countryCode string) string {
-	countryMap := map[string]string{
-		"CN":    "中国(China)",
-		"US":    "美国(USA)",
-		"GB":    "英国(UK)",
-		"JP":    "日本(Japan)",
-		"KR":    "韩国(Korea)",
-		"FR":    "法国(France)",
-		"DE":    "德国(Germany)",
-		"CA":    "加拿大(Canada)",
-		"AU":    "澳大利亚(Australia)",
-		"NG":    "尼日利亚(Nigeria)",
-		"BR":    "巴西(Brazil)",
-		"ZA":    "南非(South Africa)",
-		"IN":    "印度(India)",
-		"MX":    "墨西哥(Mexico)",
-		"MN":    "蒙古(Mongolia)",
-		"MY":    "马来西亚(Malaysia)",
-		"SG":    "新加坡(Singapore)",
-		"OTHER": "其他(Other)",
-	}
-	if name, ok := countryMap[countryCode]; ok {
-		return name
-	}
-	return countryCode
-}
-
 // ============================================================================
 // 【说明】buildCombinedPrompt 基于消息实际语言和会话上下文构造提示词。
 //   - suggestion 字段：与消息内容同语言。

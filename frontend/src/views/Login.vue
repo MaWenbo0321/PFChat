@@ -75,17 +75,14 @@
                   :aria-label="$t('login.selectCountry')"
                   size="large"
                   class="country-select"
+                  filterable
               >
-                <el-option :label="$t('countries.CN')" value="CN" />
-                <el-option :label="$t('countries.US')" value="US" />
-                <el-option :label="$t('countries.GB')" value="GB" />
-                <el-option :label="$t('countries.JP')" value="JP" />
-                <el-option :label="$t('countries.KR')" value="KR" />
-                <el-option :label="$t('countries.FR')" value="FR" />
-                <el-option :label="$t('countries.DE')" value="DE" />
-                <el-option :label="$t('countries.CA')" value="CA" />
-                <el-option :label="$t('countries.AU')" value="AU" />
-                <el-option :label="$t('countries.OTHER')" value="OTHER" />
+                <el-option
+                    v-for="code in registrationCountryCodes"
+                    :key="code"
+                    :label="$t(`countries.${code}`)"
+                    :value="code"
+                />
               </el-select>
             </el-form-item>
 
@@ -120,6 +117,7 @@ import { Warning, User, Lock } from '@element-plus/icons-vue'
 import api from '@/api'
 import { useUserStore } from '@/stores/user'
 import { useSessionStore } from '@/stores/session'
+import { registrationCountryCodes } from '@/i18n'
 import { getLocaleByCountry, switchLocale } from '@/utils/locale'
 import LocaleSwitcher from '@/components/LocaleSwitcher.vue'
 

@@ -1,4 +1,18 @@
 import { createI18n } from 'vue-i18n'
+import countryCatalog from '../../../backend/countries.json'
+
+const englishCountryOrder = new Intl.Collator('en', { sensitivity: 'base' })
+
+export const registrationCountryCodes = Object.keys(countryCatalog)
+    .filter(code => code !== 'OTHER')
+    .sort((a, b) => englishCountryOrder.compare(countryCatalog[a].name_en, countryCatalog[b].name_en))
+    .concat('OTHER')
+
+function getCountryMessages(nameField) {
+    return Object.fromEntries(
+        Object.entries(countryCatalog).map(([code, country]) => [code, country[nameField]])
+    )
+}
 
 // 中文语言包
 const zhCN = {
@@ -9,12 +23,12 @@ const zhCN = {
         username: '用户名',
         password: '密码',
         country: '国家',
-        selectCountry: '请选择国家',
+        selectCountry: '请选择国家或地区',
         loginBtn: '登录',
         registerBtn: '注册',
         usernameRequired: '请输入用户名',
         passwordRequired: '请输入密码',
-        countryRequired: '请选择国家',
+        countryRequired: '请选择国家或地区',
         usernameLength: '用户名长度应为 2-20 个字符',
         passwordLength: '密码至少 6 个字符',
         loginSuccess: '登录成功',
@@ -291,26 +305,7 @@ const zhCN = {
         cancel: '取消'
     },
 
-    countries: {
-        CN: '中国',
-        US: '美国',
-        GB: '英国',
-        JP: '日本',
-        KR: '韩国',
-        FR: '法国',
-        DE: '德国',
-        CA: '加拿大',
-        AU: '澳大利亚',
-        NG: '尼日利亚',
-        BR: '巴西',
-        ZA: '南非',
-        IN: '印度',
-        MX: '墨西哥',
-        MN: '蒙古',
-        MY: '马来西亚',
-        SG: '新加坡',
-        OTHER: '其他'
-    },
+    countries: getCountryMessages('name_zh'),
 
     common: {
         confirm: '确定',
@@ -335,12 +330,12 @@ const enUS = {
         username: 'Username',
         password: 'Password',
         country: 'Country',
-        selectCountry: 'Select Country',
+        selectCountry: 'Select a country or region',
         loginBtn: 'Login',
         registerBtn: 'Register',
         usernameRequired: 'Please enter username',
         passwordRequired: 'Please enter password',
-        countryRequired: 'Please select country',
+        countryRequired: 'Please select a country or region',
         usernameLength: 'Username should be 2-20 characters',
         passwordLength: 'Password should be at least 6 characters',
         loginSuccess: 'Login successful',
@@ -616,26 +611,7 @@ const enUS = {
         cancel: 'Cancel'
     },
 
-    countries: {
-        CN: 'China',
-        US: 'United States',
-        GB: 'United Kingdom',
-        JP: 'Japan',
-        KR: 'Korea',
-        FR: 'France',
-        DE: 'Germany',
-        CA: 'Canada',
-        AU: 'Australia',
-        NG: 'Nigeria',
-        BR: 'Brazil',
-        ZA: 'South Africa',
-        IN: 'India',
-        MX: 'Mexico',
-        MN: 'Mongolia',
-        MY: 'Malaysia',
-        SG: 'Singapore',
-        OTHER: 'Other'
-    },
+    countries: getCountryMessages('name_en'),
 
     common: {
         confirm: 'Confirm',

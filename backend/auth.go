@@ -84,16 +84,6 @@ func register(c *gin.Context) {
 	})
 }
 
-func isValidUserCountry(country string) bool {
-	switch strings.ToUpper(strings.TrimSpace(country)) {
-	case "CN", "TW", "HK", "SG", "MY", "JP", "KR", "MN", "FR", "DE",
-		"US", "GB", "CA", "AU", "NZ", "NG", "BR", "ZA", "IN", "MX", "OTHER":
-		return true
-	default:
-		return false
-	}
-}
-
 // 登录
 func login(c *gin.Context) {
 	var req LoginRequest

@@ -215,13 +215,24 @@ func TestValidTargetLanguage(t *testing.T) {
 }
 
 func TestValidUserCountry(t *testing.T) {
-	for _, country := range []string{"CN", "us", " OTHER "} {
+	if len(countryCatalog) != 250 {
+		t.Fatalf("expected 249 ISO countries and regions plus OTHER, got %d entries", len(countryCatalog))
+	}
+	for _, country := range []string{"CN", "us", " OTHER ", " ae ", "AX", "BQ", "MO", "NZ", "ZW"} {
 		if !isValidUserCountry(country) {
 			t.Fatalf("expected %q to be valid", country)
 		}
 	}
-	if isValidUserCountry("invalid") {
-		t.Fatal("unknown user country was accepted")
+	for _, country := range []string{"", "invalid", "EU", "ZZ", "USA"} {
+		if isValidUserCountry(country) {
+			t.Fatalf("unknown user country %q was accepted", country)
+		}
+	}
+	if name := getCountryName(" mo "); name != "澳门(Macao)" {
+		t.Fatalf("expected a bilingual country name for MO, got %q", name)
+	}
+	if language := getLanguageNameByCountry("AE"); language != "Not specified" {
+		t.Fatalf("expected an unspecified language for AE, got %q", language)
 	}
 }
 
